@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Houses - Lesson 2 | Universidad de Oriente</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .university-name {
+            font-size: 2.5em;
+            font-weight: 300;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .program-name {
+            font-size: 1.8em;
+            color: #3498db;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .coach-info {
+            font-size: 1.2em;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .lesson-hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .lesson-title {
+            font-size: 4em;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .learning-competencies {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 3px solid #ff6b9d;
+        }
+
+        .competencies-title {
+            font-size: 1.5em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .competencies-list {
+            list-style: none;
+        }
+
+        .competencies-list li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1em;
+        }
+
+        .competencies-list li:before {
+            content: "🎯";
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+        }
+
+        .lesson-number {
+            text-align: center;
+            font-size: 3em;
+            color: #3498db;
+            margin: 30px 0;
+            font-weight: 300;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .overview-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-info {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .level-info {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .skills-info {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.3);
+        }
+
+        .vocabulary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .vocab-column ul {
+            list-style: none;
+        }
+
+        .vocab-item {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            margin: 8px 0;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vocab-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(116, 185, 255, 0.4);
+        }
+
+        .vocab-item:before {
+            content: "🏠";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .vocab-item:after {
+            content: "🔊";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .vocab-item:hover:after {
+            opacity: 1;
+        }
+
+        .functional-language ul {
+            list-style: none;
+        }
+
+        .functional-item {
+            padding: 15px 25px;
+            margin: 12px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .functional-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .functional-item:after {
+            content: "🎵";
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 1.3em;
+        }
+
+        .functional-item:hover:after {
+            opacity: 1;
+        }
+
+        .question {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+        }
+
+        .question:before {
+            content: "❓";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .statement {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+        }
+
+        .statement:before {
+            content: "💬";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .sound-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .sound-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse {
+            animation: pulse 0.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .emoji-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .university-name {
+                font-size: 2em;
+            }
+            
+            .program-name {
+                font-size: 1.4em;
+            }
+            
+            .lesson-title {
+                font-size: 2.5em;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .overview-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sound-indicator" id="soundIndicator">
+        🔊 Playing pronunciation...
+    </div>
+
+    <header class="header">
+        <div class="header-content">
+            <h1 class="university-name">🎓 Universidad de Oriente 🎓</h1>
+            <h2 class="program-name">🌟 Intensive English 🌟</h2>
+            <p class="coach-info">👨‍🏫 Coach: Karold Arias</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="lesson-hero">
+            <h1 class="lesson-title emoji-float">🏘️ HOUSES 🏘️</h1>
+            
+            <div class="learning-competencies">
+                <h3 class="competencies-title">📚 Learning competencies</h3>
+                <ul class="competencies-list">
+                    <li>Identifying different types of houses.</li>
+                    <li>Using common phrases to talk about types of houses.</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="lesson-number emoji-float">📖 Lesson 2 📖</div>
+
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Overview</h2>
+                </div>
+                
+                <div class="overview-info">
+                    <span class="time-info">⏱️ 100 min</span>
+                    <span class="level-info">⭐ Level A1.5</span>
+                </div>
+                
+                <div class="skills-info">
+                    🎯 Pronunciation, listening, writing, and speaking 🗣️
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">📝 Vocabulary</h2>
+                </div>
+                
+                <div class="vocabulary-grid">
+                    <div class="vocab-column">
+                        <ul>
+                            <li class="vocab-item" data-text="Duplex or two-family house">Duplex / two-family house</li>
+                            <li class="vocab-item" data-text="Townhouse or townhome">Townhouse/ townhome</li>
+                            <li class="vocab-item" data-text="Condominium or condo">Condominium / condo</li>
+                            <li class="vocab-item" data-text="Dormitory or dorm">Dormitory / dorm</li>
+                            <li class="vocab-item" data-text="Mobile home">Mobile home</li>
+                        </ul>
+                    </div>
+                    <div class="vocab-column">
+                        <ul>
+                            <li class="vocab-item" data-text="Nursing home">Nursing home</li>
+                            <li class="vocab-item" data-text="Shelter">Shelter</li>
+                            <li class="vocab-item" data-text="Farm">Farm</li>
+                            <li class="vocab-item" data-text="Ranch">Ranch</li>
+                            <li class="vocab-item" data-text="Houseboat">Houseboat</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">💭 Functional Language</h2>
+                </div>
+                
+                <div class="functional-language">
+                    <ul>
+                        <li class="functional-item question" data-text="Where do you live?">Where do you <strong>live</strong>?</li>
+                        <li class="functional-item statement" data-text="I live in a mobile home">I <strong>live</strong> in a mobile home.</li>
+                        <li class="functional-item statement" data-text="I want to live in houseboat">I want to <strong>live</strong> in houseboat.</li>
+                        <li class="functional-item statement" data-text="She lives in a farm">She <strong>lives</strong> in a farm.</li>
+                        <li class="functional-item question" data-text="Is that a house or a shelter?"><strong>Is that</strong> a house or a shelter?</li>
+                        <li class="functional-item question" data-text="Is this a private home?"><strong>Is this</strong> a private home?</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Speech synthesis setup
+        const synth = window.speechSynthesis;
+        const soundIndicator = document.getElementById('soundIndicator');
+
+        function speakText(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Show sound indicator
+            soundIndicator.classList.add('show');
+            
+            // Create new utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = 0.8; // Slower for learning
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Set English voice if available
+            const voices = synth.getVoices();
+            const englishVoice = voices.find(voice => 
+                voice.lang.includes('en') && voice.name.includes('Female')
+            ) || voices.find(voice => voice.lang.includes('en'));
+            
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+            
+            utterance.onend = () => {
+                soundIndicator.classList.remove('show');
+            };
+            
+            utterance.onerror = () => {
+                soundIndicator.classList.remove('show');
+            };
+            
+            synth.speak(utterance);
+        }
+
+        // Add hover event listeners to vocabulary items
+        document.querySelectorAll('.vocab-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const text = item.getAttribute('data-text');
+                speakText(text);
+                item.classList.add('pulse');
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('pulse');
+            });
+        });
+
+        // Add hover event listeners to functional language items
+        document.querySelectorAll('.functional-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const text = item.getAttribute('data-text');
+                speakText(text);
+                item.classList.add('pulse');
+            });
+            
+            item.addEventListener('mouseleave', () => {
+                item.classList.remove('pulse');
+            });
+        });
+
+        // Load voices when available
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = () => {
+                // Voices loaded
+            };
+        }
+
+        // Stop speech when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.vocab-item') && !e.target.closest('.functional-item')) {
+                synth.cancel();
+                soundIndicator.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
